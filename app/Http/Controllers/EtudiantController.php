@@ -117,7 +117,16 @@ class EtudiantController extends Controller
         return $service->bulletin($etudiant->inscription, $request->integer('semestre') ?: null);
     }
 
-    private function valider(Request $request, ?Etudiant $etudiant = null): array
+   private function valider(Request $request, ?Etudiant $etudiant = null): array
+{
+    // Accepter également le champ identifiant du formulaire
+    if (!$request->filled('matricule') && $request->filled('identifiant')) {
+        $request->merge([
+            'matricule' => $request->input('identifiant')
+        ]);
+    }
+
+    return $request->validate([
     {
         return $request->validate([
             'prenom' => 'required|string|max:100',
